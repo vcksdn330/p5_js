@@ -1,51 +1,46 @@
-function setup() {
-  createCanvas(600, 400);
-  noLoop();
-}
+const sketch2 = (p) => {
 
-function draw() {
-  background(220);
+  p.setup = function () {
+    p.createCanvas(600, 400);
+    p.noLoop();
+  };
 
-  // 중심 좌표
-  let cx = width / 2;
-  let cy = height / 2;
+  p.draw = function () {
+    p.background(220);
 
-  // 얼굴
-  fill(255, 220, 180); // 피부색
-  ellipse(cx, cy, 200, 250);
+    let cx = p.width / 2;
+    let cy = p.height / 2;
 
-  // 머리카락
-  fill(50, 30, 20); 
-  arc(cx, cy - 50, 210, 200, PI, TWO_PI, CHORD); // 윗머리
+    p.fill(255, 220, 180);
+    p.ellipse(cx, cy, 200, 250);
 
-  // 귀
-  fill(255, 220, 180);
-  ellipse(cx - 100, cy, 40, 60);
-  ellipse(cx + 100, cy, 40, 60);
+    p.fill(50, 30, 20);
+    p.arc(cx, cy - 50, 210, 200, p.PI, p.TWO_PI, p.CHORD);
 
-  // 눈
-  fill(255);
-  ellipse(cx - 40, cy - 10, 50, 30);
-  ellipse(cx + 40, cy - 10, 50, 30);
+    p.fill(255, 220, 180);
+    p.ellipse(cx - 100, cy, 40, 60);
+    p.ellipse(cx + 100, cy, 40, 60);
 
-  fill(0); // 눈동자
-  ellipse(cx - 40, cy - 10, 20, 20);
-  ellipse(cx + 40, cy - 10, 20, 20);
+    p.fill(255);
+    p.ellipse(cx - 40, cy - 10, 50, 30);
+    p.ellipse(cx + 40, cy - 10, 50, 30);
 
-  // 코
-  strokeWeight(2);
-  line(cx, cy - 10, cx, cy + 30);
-  noStroke();
-  fill(230, 180, 140);
-  ellipse(cx, cy + 35, 25, 15);
+    p.fill(0);
+    p.ellipse(cx - 40, cy - 10, 20, 20);
+    p.ellipse(cx + 40, cy - 10, 20, 20);
 
-  // 입
-  fill(200, 50, 80);
-  arc(cx, cy + 60, 80, 40, 0, PI, CHORD);
+    p.strokeWeight(2);
+    p.line(cx, cy - 10, cx, cy + 30);
+    p.noStroke();
+    p.fill(230, 180, 140);
+    p.ellipse(cx, cy + 35, 25, 15);
 
-  // 모자 (개성 요소)
-  fill(30, 60, 120);
-  arc(cx, cy - 90, 220, 100, PI, TWO_PI, CHORD); // 모자챙
-  rect(cx - 80, cy - 160, 160, 70, 20); // 모자 위
+    p.fill(200, 50, 80);
+    p.arc(cx, cy + 60, 80, 40, 0, p.PI, p.CHORD);
 
-}
+    p.fill(30, 60, 120);
+    p.arc(cx, cy - 90, 220, 100, p.PI, p.TWO_PI, p.CHORD);
+    p.rect(cx - 80, cy - 160, 160, 70, 20);
+  };
+
+};
